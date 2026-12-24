@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070512">
+  <title>AslamDo4050A // Cyber Game Card</title>
+  <meta name="description" content="Personal Cyberpunk Esports HUD game card for AslamDo4050A — 18 games, holographic 3D ID cards, 47 gameplay screenshots, gaming rig specs, live IST squad status, socials, and UPI support.">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">Skip to content</a>
+
+  <!-- Fast 1.2s Skippable Esports Boot Splash -->
+  <div id="boot-splash" class="boot-splash" hidden aria-label="Intro splash screen — click to skip">
+    <div class="boot-inner">
+      <img src="img/logo.png" alt="" class="boot-logo" width="110" height="110">
+      <div class="boot-tag">ASLAMDO4050A</div>
+      <div class="boot-sub">// INITIALIZING PLAYER HUD</div>
+      <div class="boot-bar"><span id="boot-bar-fill"></span></div>
+      <button type="button" id="boot-skip" class="boot-skip">Skip ✕</button>
+    </div>
+  </div>
+
+  <!-- Lightweight Click-Burst Neon Spark Layer -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Beat-Reactive Bottom Audio Visualizer Bar -->
+  <canvas id="viz-bars" class="viz-bars" aria-hidden="true"></canvas>
+
+  <!-- Ambient Looping Video (Pure, no overlay layers) -->
+  <div class="ambient" aria-hidden="true">
+    <video id="bg" src="bg.mp4?v=2" autoplay muted loop playsinline preload="auto" tabindex="-1"></video>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="AslamDo4050A home">
+        <img src="img/logo.png" alt="" class="brand-logo" width="38" height="38">
+        <span class="brand-text">ASLAM<span>//</span><span id="brand-callsign">4050A</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link" id="nav-home-link" hidden>← Home</a>
+        <a href="#games" class="nav-link home-only-nav" data-section="games">Games</a>
+        <a href="#setup" class="nav-link home-only-nav" data-section="setup">Setup</a>
+        <a href="#clips" class="nav-link home-only-nav" data-section="clips">Clips</a>
+        <a href="#squad" class="nav-link home-only-nav" data-section="squad">Squad</a>
+        <a href="#support" class="nav-link home-only-nav" data-section="support">Support</a>
+        <a href="#store" class="nav-link" id="nav-store-link">Store</a>
+      </nav>
+
+      <div class="nav-controls">
+        <a href="#squad" class="live-pill" id="nav-live-pill" title="IST squad window: 9 AM – 12 AM">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-text-full" id="nav-live-text">Squad 9AM IST</span>
+        </a>
+        <button id="palette-btn" class="icon-btn palette-trigger" type="button" aria-label="Change neon accent color" aria-expanded="false" aria-controls="palette-menu" title="Accent theme">
+          <span class="palette-dot-preview" aria-hidden="true"></span>
+        </button>
+        <div id="palette-menu" class="palette-menu" role="menu" aria-label="Neon accent themes" hidden></div>
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Enable UI sound effects" aria-pressed="false"></button>
+        <button id="motion-btn" class="icon-btn" type="button" aria-label="Pause animations and video" aria-pressed="false"></button>
+        <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch to light cyber theme"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main" tabindex="-1" class="container">
+    <!-- HOME VIEW -->
+    <div data-view="home">
+      <!-- Cinematic Hero -->
+      <section class="hero" aria-label="Player profile hero">
+        <div class="hero-card hud-panel">
+          <button type="button" class="hero-logo-btn" id="hero-logo-btn" aria-label="View and download AslamDo4050A esports logo">
+            <canvas id="viz-ring" class="viz-ring" width="220" height="220" aria-hidden="true"></canvas>
+            <img src="img/logo.png" alt="AslamDo4050A esports crest logo" class="hero-logo" width="128" height="128">
+          </button>
+          <span class="hero-eyebrow">⚡ PLAYER CARD // VERIFIED GAMER HUB</span>
+          <h1 class="hero-title" id="hero-tag">AslamDo4050A</h1>
+          <p class="hero-bio" id="hero-bio">RESPECT ALL GAMES 🗿</p>
+          <p class="hero-now">
+            <span>Now playing:</span>
+            <b id="hero-now">tell me we will play that 😁</b>
+          </p>
+
+          <div class="hero-actions">
+            <button id="copy-all-btn-top" type="button" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy All IDs
+            </button>
+            <a href="#games" class="btn btn-secondary">
+              Explore Roster
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <button id="hero-invite-btn" type="button" class="btn btn-ghost">
+              Copy Squad Invite
+            </button>
+            <button id="open-share-btn" type="button" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Share Card
+            </button>
+          </div>
+
+          <div class="hero-socials" id="hero-socials" aria-label="Quick social links"></div>
+
+          <div class="arcade-row" aria-label="Interactive mini tools">
+            <button id="open-wheel-btn" type="button" class="arcade-pill">
+              <span aria-hidden="true">🎰</span> Spin Game Wheel
+            </button>
+            <button id="open-reflex-btn" type="button" class="arcade-pill">
+              <span aria-hidden="true">⚡</span> Reaction Test
+            </button>
+            <button id="open-aim-btn" type="button" class="arcade-pill">
+              <span aria-hidden="true">🎯</span> Aim Trainer
+            </button>
+            <button id="open-penalty-btn" type="button" class="arcade-pill">
+              <span aria-hidden="true">⚽</span> Penalties
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-strip" id="stats-strip" aria-label="Player stats summary"></div>
+
+        <!-- Auto-Scrolling Highlight Reel -->
+        <div class="reel-section hud-panel" aria-label="Screenshot highlight reel">
+          <div class="reel-header">
+            <span class="reel-label">● HIGHLIGHT REEL</span>
+            <span class="reel-hint">Tap any shot to expand</span>
+          </div>
+          <div class="reel-viewport">
+            <div class="reel-track" id="reel-track"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Games Roster -->
+      <section class="section" id="games" aria-labelledby="games-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">// 01 • Game Arsenal</span>
+            <h2 class="section-title" id="games-heading">Game IDs &amp; Holographic Cards</h2>
+            <p class="section-sub">Hover over any card for 3D holographic tilt, click any ID to copy, or tap a cover to launch the fullscreen screenshot gallery.</p>
+          </div>
+          <button id="copy-all-btn" type="button" class="btn btn-secondary btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy All Active IDs
+          </button>
+        </div>
+
+        <div class="podium-wrap" id="podium-wrap" aria-label="Top 3 featured games">
+          <div class="podium-label">👑 TOP 3 FEATURED GAMES</div>
+          <div class="podium-grid" id="podium-grid"></div>
+        </div>
+
+        <div class="command-bar hud-panel" role="search" aria-label="Search and filter games">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="game-search" type="search" placeholder="Search games, IDs, platforms, ranks..." autocomplete="off" aria-label="Search games">
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>✕</button>
+          </div>
+          <div class="filter-pills" id="filter-pills" role="group" aria-label="Filter games"></div>
+          <span class="result-count" id="result-count" aria-live="polite"></span>
+        </div>
+
+        <div class="games-grid" id="games-grid"></div>
+      </section>
+
+      <!-- Achievements & Trophy Wall -->
+      <section class="section" id="trophies" aria-labelledby="trophies-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">// 02 • Milestone Flex</span>
+            <h2 class="section-title" id="trophies-heading">Achievements &amp; Trophy Wall</h2>
+            <p class="section-sub">Key ranks, streaks, and hardware milestones across the arsenal.</p>
+          </div>
+        </div>
+        <div class="trophy-grid" id="trophy-grid"></div>
+
+        <!-- My Arcade Records Scoreboard -->
+        <div class="hud-panel hud-brackets records-panel reveal" id="records-panel" aria-label="My Arcade Records scoreboard">
+          <div class="records-head">
+            <div>
+              <h3>🏅 My Arcade Records</h3>
+              <p>Live personal bests synced from your browser across every mini-game.</p>
+            </div>
+            <button type="button" id="copy-records-btn" class="btn btn-secondary btn-sm">
+              Copy My High Scores
+            </button>
+          </div>
+          <div class="records-grid" id="records-grid"></div>
+        </div>
+      </section>
+
+      <!-- My Setup / Battlestation -->
+      <section class="section" id="setup" aria-labelledby="setup-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">// 03 • Hardware Telemetry</span>
+            <h2 class="section-title" id="setup-heading">My Gaming Setup</h2>
+            <p class="section-sub">Built for high-FPS lobbies and smooth late-night grinds.</p>
+          </div>
+        </div>
+        <div class="setup-grid" id="setup-grid"></div>
+      </section>
+
+      <!-- YouTube Clips Showcase -->
+      <section class="section" id="clips" aria-labelledby="clips-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">// 04 • Clips &amp; Channel</span>
+            <h2 class="section-title" id="clips-heading">YouTube &amp; Highlights</h2>
+            <p class="section-sub">Watch gameplay clips and edits directly on YouTube.</p>
+          </div>
+        </div>
+        <div id="clips-content"></div>
+      </section>
+
+      <!-- Squad Up Live Console -->
+      <section class="section" id="squad" aria-labelledby="squad-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">// 05 • Lobby Schedule</span>
+            <h2 class="section-title" id="squad-heading">Squad Up</h2>
+          </div>
+        </div>
+
+        <div class="hud-panel hud-brackets squad-panel reveal">
+          <div>
+            <span class="squad-status-badge" id="squad-status-badge">○ STANDBY MODE</span>
+            <h3 class="squad-title" id="squad-status-heading">Next Drop: 9:00 AM IST</h3>
+            <p class="squad-desc" id="squad-desc">Online from 9 am to 12 midnight.</p>
+
+            <div class="timeline-label">
+              <span>12 AM</span>
+              <span>6 AM</span>
+              <span>9 AM</span>
+              <span>6 PM</span>
+              <span>12 AM</span>
+            </div>
+            <div class="timeline-track" role="img" aria-label="24-hour IST timeline showing active gaming window from 9 AM to 12 midnight">
+              <div class="timeline-active-window" id="timeline-active-window"></div>
+              <div class="timeline-now-marker" id="timeline-now"></div>
+            </div>
+          </div>
+
+          <div class="squad-clock-card">
+            <div class="clock-kicker">India Standard Time</div>
+            <div class="clock-time" id="ist-clock">--:--:--</div>
+            <div class="clock-sub" id="ist-countdown">Calculating next lobby...</div>
+            <button id="squad-invite-btn" type="button" class="btn btn-primary btn-sm" style="width:100%">
+              Copy Squad Invite
+            </button>
+          </div>
+        </div>
+
+        <!-- Squad Challenge / Send Me Your ID -->
+        <form id="challenge-form" class="hud-panel challenge-panel reveal" aria-label="Send me your game ID">
+          <div class="challenge-head">
+            <h3>⚔️ Send Me Your ID / Squad Challenge</h3>
+            <p>Pick a game, enter your ID &amp; note — send it straight via Email, WhatsApp, or copy it for Discord.</p>
+          </div>
+          <div class="challenge-fields">
+            <label>
+              <span>Game</span>
+              <select id="ch-game"></select>
+            </label>
+            <label>
+              <span>Your In-Game ID / Tag</span>
+              <input id="ch-id" type="text" placeholder="e.g. Player#1234" required>
+            </label>
+            <label class="span-full">
+              <span>Message (optional)</span>
+              <input id="ch-msg" type="text" placeholder="1v1 room / ranked push / chill squad?">
+            </label>
+          </div>
+          <div class="challenge-actions">
+            <button type="button" id="ch-whatsapp-btn" class="btn btn-primary btn-sm">Send via WhatsApp ↗</button>
+            <button type="submit" class="btn btn-secondary btn-sm">Send via Email ↗</button>
+            <button type="button" id="ch-copy-btn" class="btn btn-ghost btn-sm">Copy for Discord</button>
+          </div>
+        </form>
+
+        <!-- Jump to Store CTA right after Squad -->
+        <div class="hud-panel squad-store-cta reveal">
+          <div>
+            <h3>🛍️ Browse the Aslam Store</h3>
+            <p>Check out gaming gear, digital items, merch &amp; accessories listed for sale.</p>
+          </div>
+          <a href="#store" class="btn btn-primary">Visit Store →</a>
+        </div>
+      </section>
+
+      <!-- Support Me / UPI -->
+      <section class="section" id="support" aria-labelledby="support-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">// 06 • Fuel The Grind</span>
+            <h2 class="section-title" id="support-heading">Support Me</h2>
+          </div>
+        </div>
+
+        <div class="hud-panel support-intro reveal">
+          <p>Enjoyed my player card? A small gift helps me keep gaming and building this page. Every rupee means a lot, and there is never any pressure. 🙏</p>
+          <p>Scan with any UPI app (tap a QR to enlarge), or copy the UPI ID if you are on the same phone. Gifts are voluntary and you get nothing in return. Under 18? Ask a parent first.</p>
+        </div>
+
+        <div class="pay-grid" id="pay-grid"></div>
+      </section>
+
+      <!-- Find Me / Social Nexus -->
+      <section class="section" id="socials" aria-labelledby="socials-heading">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">// 07 • Comms Channels</span>
+            <h2 class="section-title" id="socials-heading">Find Me</h2>
+            <p class="section-sub">Catch clips, send a DM, or jump into a match.</p>
+          </div>
+        </div>
+
+        <div class="social-grid" id="social-grid"></div>
+
+        <!-- Cyber Dino Jump Arcade Game -->
+        <div class="dino-wrap hud-panel hud-brackets reveal" id="dino-section" aria-label="Cyber Dino Jump mini-game">
+          <div class="dino-head">
+            <div>
+              <h3>🦖 Cyber Dino Jump</h3>
+              <p>Press <b>Space</b> / <b>↑</b> or tap the arena to jump • <b>↓</b> to duck &amp; fast-fall.</p>
+            </div>
+            <div class="dino-hud">
+              <div class="dino-stat"><span>Score</span><b id="dino-score">00000</b></div>
+              <div class="dino-stat"><span>Best</span><b id="dino-best">00000</b></div>
+              <div class="dino-stat"><span>Speed</span><b id="dino-speed">1.0×</b></div>
+            </div>
+          </div>
+
+          <div class="dino-stage" id="dino-stage">
+            <canvas id="dino-canvas" width="900" height="240" tabindex="0" aria-label="Dino Jump game canvas — press Space or click to jump"></canvas>
+            <div class="dino-overlay" id="dino-overlay">
+              <div class="dino-ov-title" id="dino-ov-title">Ready to Run?</div>
+              <div class="dino-ov-sub" id="dino-ov-sub">Dodge neon spikes &amp; cyber flyers. Can you beat your high score?</div>
+              <button type="button" id="dino-start-btn" class="btn btn-primary btn-sm">▶ Start Running</button>
+            </div>
+          </div>
+
+          <div class="dino-mobile-bar">
+            <button type="button" id="dino-jump-btn" class="btn btn-secondary btn-sm">⬆ Jump</button>
+            <button type="button" id="dino-duck-btn" class="btn btn-ghost btn-sm">⬇ Duck</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STORE VIEW -->
+    <section data-view="store" class="store-view" hidden aria-labelledby="store-heading">
+      <div class="store-hero hud-panel hud-brackets">
+        <div class="store-hero-top">
+          <a href="#home" class="btn btn-ghost btn-sm">← Back to Game Card</a>
+          <span class="store-badge" id="store-count-badge">0 Items Listed</span>
+        </div>
+        <span class="section-kicker">// Marketplace</span>
+        <h1 class="store-title" id="store-heading">Aslam Store</h1>
+        <p class="store-sub">List, showcase, and manage gaming gear, digital items, merch &amp; accessories.</p>
+        <div class="store-hero-actions">
+          <button type="button" id="store-add-btn" class="btn btn-primary">＋ List New Item</button>
+          <button type="button" id="store-seller-toggle" class="btn btn-secondary" aria-pressed="false">Seller Mode: Off</button>
+          <button type="button" id="store-export-btn" class="btn btn-ghost">Export for data.js</button>
+        </div>
+        <p class="store-hint">💡 Listings you add here save locally in your browser so you can preview them immediately. Click <b>Export for data.js</b> to paste them permanently into <code>data.js</code> so every visitor sees them!</p>
+      </div>
+
+      <div class="command-bar hud-panel" role="search" aria-label="Search and filter store items">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="store-search" type="search" placeholder="Search items, categories, descriptions..." autocomplete="off" aria-label="Search store items">
+        </div>
+        <div class="filter-pills" id="store-filters" role="group" aria-label="Filter store items by category"></div>
+        <select id="store-sort" class="store-sort" aria-label="Sort store items">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low → High</option>
+          <option value="high">Price: High → Low</option>
+        </select>
+      </div>
+
+      <div class="store-grid" id="store-grid"></div>
+    </section>
+
+    <!-- LEGAL VIEWS -->
+    <section data-view="privacy" class="hud-panel legal-view" hidden>
+      <div class="legal-back"><a href="#home" class="btn btn-ghost btn-sm">← Back to Game Card</a></div>
+      <h1>Privacy Policy</h1>
+      <p class="legal-updated">Last updated <span class="js-updated">24 December 2026</span></p>
+      <p>This page has no forms, accounts, ads, or analytics added by its owner, and it does not ask visitors for personal information.</p>
+      <p>Copy buttons put a game ID, squad invite, or UPI ID on your clipboard only when you press them. The page does not read your clipboard.</p>
+      <p>If you toggle the theme, animation, or sound effects controls, those preferences are saved only locally in your own browser storage so the page remembers your choice. Nothing is sent to a server.</p>
+      <p>Pictures and video are stored with the page. Display fonts may be loaded from Google Fonts if online, under Google’s privacy policy. Your hosting service may also process standard technical data such as IP address under its own policy.</p>
+      <p>If you send a voluntary gift, your UPI app and banks process it under their own policies, and the recipient may see details such as your name or UPI ID.</p>
+      <p>Links to other sites are covered by those sites’ policies. To request a correction or removal, email <b class="js-contact"></b>.</p>
+    </section>
+
+    <section data-view="terms" class="hud-panel legal-view" hidden>
+      <div class="legal-back"><a href="#home" class="btn btn-ghost btn-sm">← Back to Game Card</a></div>
+      <h1>Terms and Conditions</h1>
+      <p class="legal-updated">Last updated <span class="js-updated">24 December 2026</span></p>
+      <p>This is a personal fan page. It is not a business or a charity. Voluntary gifts to the owner buy nothing and carry no tax benefit. Details such as ranks and levels are entered by the owner and may change over time.</p>
+      <p>You may use the game IDs to send friend or team requests. Do not use them to harass, spam, or impersonate anyone.</p>
+      <p>Game names, logos, and artwork belong to their respective owners. This page is not endorsed by or affiliated with any game maker, including EA or its licensors.</p>
+      <p>Rights owners can ask for material to be removed by contacting <b class="js-contact"></b>.</p>
+      <p>These terms do not limit any rights you have under the law. Indian law applies.</p>
+    </section>
+
+    <section data-view="cookies" class="hud-panel legal-view" hidden>
+      <div class="legal-back"><a href="#home" class="btn btn-ghost btn-sm">← Back to Game Card</a></div>
+      <h1>Cookie Policy</h1>
+      <p>This page’s own code sets no tracking cookies, analytics, or advertising identifiers. It uses local browser storage solely to remember your optional dark/light theme, animation pause, and sound-effects toggle preferences.</p>
+      <p>External hosting services or font CDNs may apply their own policies.</p>
+    </section>
+
+    <section data-view="refunds" class="hud-panel legal-view" hidden>
+      <div class="legal-back"><a href="#home" class="btn btn-ghost btn-sm">← Back to Game Card</a></div>
+      <h1>Refund Policy</h1>
+      <p>Nothing is sold here. Gifts are voluntary and are generally not refunded.</p>
+      <p>If a payment was a mistake or made without the account holder’s permission, write to <b class="js-contact"></b> and contact your bank or UPI app.</p>
+      <p>This page will never ask you for passwords, UPI PINs, or one-time codes.</p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="hud-panel site-footer">
+      <nav class="footer-nav" aria-label="Site legal pages">
+        <a href="#home">Home</a>
+        <a href="#support">Support</a>
+        <a href="#store">Store</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#cookies">Cookies</a>
+        <a href="#refunds">Refunds</a>
+        <button type="button" id="replay-boot-btn" class="footer-link-btn">Replay Intro</button>
+      </nav>
+      <p>AslamDo4050A Cyber Game Card • Unofficial fan page. Game names and artwork belong to their owners. Social icons from Vecteezy.</p>
+    </div>
+  </footer>
+
+  <!-- Compact Live FPS / Resolution / Battery Telemetry Chip -->
+  <aside class="hud-telemetry" id="hud-telemetry" aria-label="Live performance telemetry">
+    <span class="tel-item"><i class="tel-dot"></i><b id="tel-fps">60</b> FPS</span>
+    <span class="tel-sep">•</span>
+    <span class="tel-item" id="tel-res">—</span>
+    <span class="tel-sep" id="tel-bat-sep" hidden>•</span>
+    <span class="tel-item" id="tel-bat" hidden>—</span>
+    <button type="button" class="tel-close" id="tel-close" aria-label="Hide FPS telemetry" title="Hide">×</button>
+  </aside>
+
+  <!-- Floating Background Music Mini-Player (Soft Autoplay + Redesigned Audio Adjuster) -->
+  <aside class="beats-player" id="beats-player" aria-label="Background music player">
+    <audio id="bg-audio" preload="auto"></audio>
+    <button type="button" class="beats-play-btn" id="beats-toggle" aria-label="Play background music" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    </button>
+    <div class="beats-info">
+      <div class="beats-top">
+        <span class="beats-eq" id="beats-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="beats-title" id="beats-title">Lobby Vibes</span>
+        <span class="beats-time" id="beats-time">0:00</span>
+      </div>
+      <input type="range" class="beats-seek" id="beats-seek" min="0" max="100" step="0.1" value="0" aria-label="Seek music position">
+      <div class="beats-controls">
+        <button type="button" class="beats-mini-btn" id="beats-prev" title="Previous track">‹</button>
+        <button type="button" class="beats-mini-btn" id="beats-next" title="Next track">›</button>
+        <button type="button" class="beats-mute-btn" id="beats-mute" aria-label="Mute music" aria-pressed="false" title="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <div class="vol-pill">
+          <input type="range" id="beats-vol" min="0" max="1" step="0.02" value="0.18" aria-label="Music volume">
+        </div>
+        <span class="vol-pct" id="beats-vol-pct">18%</span>
+      </div>
+    </div>
+    <button type="button" class="beats-collapse" id="beats-collapse" aria-label="Collapse music player" title="Minimize">−</button>
+  </aside>
+
+  <!-- What Should We Play? Spin Wheel Modal -->
+  <dialog id="wheel-dialog" class="mini-dialog" aria-labelledby="wheel-title">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <div class="lb-title" id="wheel-title">What Should We Play?</div>
+        <div class="lb-counter">Spin the wheel to pick your next lobby!</div>
+      </div>
+      <button id="wheel-close" class="lb-btn" type="button" aria-label="Close game wheel">✕</button>
+    </div>
+    <div class="wheel-body">
+      <div class="wheel-filters" id="wheel-filters" role="group" aria-label="Filter wheel games"></div>
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true">▼</div>
+        <canvas id="wheel-canvas" width="380" height="380" aria-label="Game picker roulette wheel"></canvas>
+      </div>
+      <button id="wheel-spin-btn" type="button" class="btn btn-primary">🎰 Spin Wheel</button>
+      <div id="wheel-result" class="wheel-result" hidden>
+        <div class="wheel-res-label">NEXT LOBBY LOCKED IN</div>
+        <div class="wheel-res-name" id="wheel-res-name"></div>
+        <div class="wheel-res-actions">
+          <button id="wheel-copy-btn" type="button" class="btn btn-secondary btn-sm">Copy ID</button>
+          <button id="wheel-art-btn" type="button" class="btn btn-ghost btn-sm">View Art</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Store: List / Edit Item Modal -->
+  <dialog id="list-item-dialog" class="mini-dialog store-dialog" aria-labelledby="list-item-title">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <div class="lb-title" id="list-item-title">List New Item</div>
+        <div class="lb-counter">Preview instantly • Export to data.js when ready</div>
+      </div>
+      <button id="list-item-close" class="lb-btn" type="button" aria-label="Close listing form">✕</button>
+    </div>
+    <form id="list-item-form" class="store-form">
+      <div class="store-form-grid">
+        <label class="span-full">
+          <span>Item Title *</span>
+          <input id="li-title" type="text" placeholder="e.g. Custom Gaming Mousepad" required>
+        </label>
+        <label>
+          <span>Category</span>
+          <select id="li-cat">
+            <option value="Gaming Gear">Gaming Gear</option>
+            <option value="Digital / In-Game">Digital / In-Game</option>
+            <option value="Merch">Merch</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>
+          <span>Price (₹ INR) *</span>
+          <input id="li-price" type="number" min="0" step="1" placeholder="e.g. 999" required>
+        </label>
+        <label>
+          <span>Availability</span>
+          <select id="li-status">
+            <option value="In Stock">In Stock</option>
+            <option value="Limited">Limited</option>
+            <option value="Sold Out">Sold Out</option>
+          </select>
+        </label>
+        <label class="check-row">
+          <input id="li-featured" type="checkbox">
+          <span>Mark as Featured</span>
+        </label>
+        <label class="span-full">
+          <span>Short Description</span>
+          <textarea id="li-desc" rows="3" placeholder="Condition, size, delivery info, or what's included..."></textarea>
+        </label>
+        <label class="span-full">
+          <span>Image URL or path (optional)</span>
+          <input id="li-img" type="text" placeholder="e.g. img/my_item.jpg or https://...">
+        </label>
+        <label class="span-full">
+          <span>Or upload a photo preview (optional)</span>
+          <input id="li-file" type="file" accept="image/*">
+        </label>
+      </div>
+      <div class="store-form-actions">
+        <button type="submit" class="btn btn-primary" id="li-submit-btn">Save Listing</button>
+        <button type="button" id="li-cancel-btn" class="btn btn-ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Store: Order / Buy Inquiry Modal -->
+  <dialog id="buy-dialog" class="mini-dialog store-dialog" aria-labelledby="buy-title">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <div class="lb-title" id="buy-title">Order / Inquiry</div>
+        <div class="lb-counter" id="buy-price">—</div>
+      </div>
+      <button id="buy-close" class="lb-btn" type="button" aria-label="Close order modal">✕</button>
+    </div>
+    <div class="buy-body">
+      <div id="buy-summary" class="buy-summary"></div>
+      <label class="buy-note-label">
+        <span>Your Name / Contact / Note (optional)</span>
+        <textarea id="buy-note" rows="2" placeholder="City, preferred delivery, or questions..."></textarea>
+      </label>
+      <div class="store-form-actions">
+        <button type="button" id="buy-wa-btn" class="btn btn-primary btn-sm">Order via WhatsApp ↗</button>
+        <button type="button" id="buy-email-btn" class="btn btn-secondary btn-sm">Order via Email ↗</button>
+        <button type="button" id="buy-copy-btn" class="btn btn-ghost btn-sm">Copy Order Msg</button>
+      </div>
+      <p class="buy-upi-hint">Payment options: <a href="#support" id="buy-upi-link">Google Pay / FamApp UPI QR codes →</a></p>
+    </div>
+  </dialog>
+
+  <!-- Cyber Penalty Shootout Mini-Game Modal -->
+  <dialog id="penalty-dialog" class="mini-dialog pen-dialog" aria-labelledby="pen-title">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <div class="lb-title" id="pen-title">⚽ Cyber Penalty Shootout</div>
+        <div class="lb-counter" id="pen-best">Best: —</div>
+      </div>
+      <button id="pen-close" class="lb-btn" type="button" aria-label="Close penalty shootout">✕</button>
+    </div>
+    <div class="pen-hud">
+      <div class="pen-dots" id="pen-dots" aria-label="Match shots"></div>
+      <div class="pen-score-txt">Goals: <b id="pen-goals">0</b> / 5</div>
+    </div>
+    <div class="pen-stage">
+      <canvas id="pen-canvas" width="560" height="330" aria-label="Penalty shootout goal area"></canvas>
+      <div class="pen-zones" id="pen-zones" role="group" aria-label="Pick target zone to shoot">
+        <button type="button" class="pen-zone" data-zone="0" aria-label="Shoot top left">TL</button>
+        <button type="button" class="pen-zone" data-zone="1" aria-label="Shoot top center">TC</button>
+        <button type="button" class="pen-zone" data-zone="2" aria-label="Shoot top right">TR</button>
+        <button type="button" class="pen-zone" data-zone="3" aria-label="Shoot bottom left">BL</button>
+        <button type="button" class="pen-zone" data-zone="4" aria-label="Shoot bottom center">BC</button>
+        <button type="button" class="pen-zone" data-zone="5" aria-label="Shoot bottom right">BR</button>
+      </div>
+      <div class="pen-banner" id="pen-banner" hidden></div>
+    </div>
+    <div class="pen-footer">
+      <span id="pen-hint">Tap any glowing corner to fire your shot!</span>
+      <button type="button" id="pen-restart-btn" class="btn btn-primary btn-sm">↻ Restart Match</button>
+    </div>
+  </dialog>
+
+  <!-- Aim Trainer / Flick Shooter Mini-Game Modal -->
+  <dialog id="aim-dialog" class="aim-dialog" aria-labelledby="aim-title">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <div class="lb-title" id="aim-title">🎯 Cyber Aim Trainer</div>
+        <div class="lb-counter" id="aim-best">Personal Best: —</div>
+      </div>
+      <button id="aim-close" class="lb-btn" type="button" aria-label="Close aim trainer">✕</button>
+    </div>
+    <div class="aim-hud">
+      <div class="aim-stat"><span>Score</span><b id="aim-score">0</b></div>
+      <div class="aim-stat"><span>Accuracy</span><b id="aim-acc">100%</b></div>
+      <div class="aim-stat"><span>Streak</span><b id="aim-streak">0</b></div>
+      <div class="aim-stat"><span>Time</span><b id="aim-time">30s</b></div>
+    </div>
+    <div class="aim-modes" id="aim-modes" role="group" aria-label="Aim trainer modes">
+      <button type="button" class="pill-btn active" data-mode="classic">Classic (30s)</button>
+      <button type="button" class="pill-btn" data-mode="tiny">Tiny Flick (30s)</button>
+      <button type="button" class="pill-btn" data-mode="speed">Speed (15s)</button>
+    </div>
+    <div class="aim-arena" id="aim-arena" role="application" aria-label="Aim trainer target arena">
+      <div class="aim-overlay" id="aim-overlay">
+        <div class="aim-ov-title" id="aim-ov-title">Ready to Flick?</div>
+        <div class="aim-ov-sub" id="aim-ov-sub">Click the glowing neon targets as fast and accurately as you can!</div>
+        <button type="button" id="aim-start-btn" class="btn btn-primary">🎯 Start Round</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Esports Reaction Time Mini-Game Modal -->
+  <dialog id="reflex-dialog" class="mini-dialog" aria-labelledby="reflex-title">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <div class="lb-title" id="reflex-title">Esports Reaction Test</div>
+        <div class="lb-counter" id="reflex-best">Best: —</div>
+      </div>
+      <button id="reflex-close" class="lb-btn" type="button" aria-label="Close reaction test">✕</button>
+    </div>
+    <div class="reflex-body">
+      <button type="button" id="reflex-pad" class="reflex-pad state-idle">
+        <span class="reflex-icon" id="reflex-icon" aria-hidden="true">⚡</span>
+        <span class="reflex-main" id="reflex-main">Click to Start</span>
+        <span class="reflex-sub" id="reflex-sub">Tap the instant this box flashes GREEN</span>
+      </button>
+      <div class="reflex-rank" id="reflex-rank" aria-live="polite"></div>
+      <div class="reflex-actions">
+        <button type="button" id="reflex-reset-btn" class="btn btn-ghost btn-sm">Reset Best</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Shareable Story Card Generator Modal -->
+  <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <div class="lb-title" id="share-title">Shareable Story Card</div>
+        <div class="lb-counter">1080 × 1920 PNG • Ready for Instagram Story &amp; WhatsApp</div>
+      </div>
+      <button id="share-close" class="lb-btn" type="button" aria-label="Close share card modal">✕</button>
+    </div>
+    <div class="share-body">
+      <div class="share-preview-wrap">
+        <canvas id="share-canvas" width="1080" height="1920" aria-label="Generated AslamDo4050A story card preview"></canvas>
+      </div>
+      <div class="share-actions">
+        <button id="share-download-btn" type="button" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Story PNG
+        </button>
+        <button id="share-copy-link-btn" type="button" class="btn btn-secondary">
+          Copy Page Link
+        </button>
+        <button id="share-regenerate-btn" type="button" class="btn btn-ghost">
+          Refresh Card
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Screen Reader Live Region & Toast Stack -->
+  <p id="sr-status" role="status" aria-live="polite" class="sr-only"></p>
+  <div id="toast-stack" class="toast-stack" aria-hidden="true"></div>
+
+  <!-- Fullscreen Pro Lightbox Gallery -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lb-title">
+    <div class="lb-header">
+      <div class="lb-title-group">
+        <div class="lb-title" id="lb-title">Gallery</div>
+        <div class="lb-counter" id="lb-counter">01 / 01</div>
+      </div>
+      <div class="lb-tools">
+        <button id="lb-play" class="lb-btn" type="button" aria-label="Toggle slideshow" aria-pressed="false" title="Slideshow (Space)"></button>
+        <button id="lb-zoom" class="lb-btn" type="button" aria-label="Toggle zoom" aria-pressed="false" title="Zoom">2×</button>
+        <a id="lb-download" class="lb-btn" href="#" download aria-label="Download image" title="Download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+        <button id="lb-close" class="lb-btn" type="button" aria-label="Close gallery" title="Close (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="lb-progress" aria-hidden="true"><div class="lb-progress-bar" id="lb-progress-bar"></div></div>
+    <div class="lb-stage" id="lb-stage">
+      <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Previous image">‹</button>
+      <img id="lb-img" class="lb-img" src="" alt="">
+      <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Next image">›</button>
+    </div>
+    <p class="lb-caption" id="lb-caption" aria-live="polite"></p>
+    <div class="lb-thumbs" id="lb-thumbs" aria-label="Gallery thumbnails"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
