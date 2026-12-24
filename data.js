@@ -544,7 +544,7 @@ window.GAME_CARD_DATA = {
     {
       name: "Valorant",
       id: "AslamDo4050A",
-      image: "img/valorant.jpg",
+      image: "img/valorant1.jpg",
       alt: "Agents posing with weapons beside the Valorant logo",
       platforms: ["PC"],
       genre: "Tactical FPS",
